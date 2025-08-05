@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Karar Zamanı</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      margin-bottom: 50px;
+    }
+
+    button {
+      padding: 20px 40px;
+      font-size: 20px;
+      margin: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    #hayirBtn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    #evetBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gerçekten Özrümü Kabul Edermisin Ben Bir Malım?</h1>
+  <button id="hayirBtn">Hayır</button>
+  <button id="evetBtn">Evet</button>
+
+  <script>
+    const hayirBtn = document.getElementById("hayirBtn");
+    const evetBtn = document.getElementById("evetBtn");
+
+    let hayirScale = 1;
+    let evetScale = 1;
+
+    hayirBtn.addEventListener("click", () => {
+      hayirScale -= 0.1;
+      evetScale += 0.1;
+
+      if (hayirScale <= 0.2) {
+        hayirBtn.style.display = "none";
+        return;
+      }
+
+      hayirBtn.style.transform = `scale(${hayirScale})`;
+      evetBtn.style.transform = `scale(${evetScale})`;
+    });
+
+    evetBtn.addEventListener("click", () => {
+      alert("Harika! Kabul ettin 😄");
+    });
+  </script>
+
+</body>
+</html>
